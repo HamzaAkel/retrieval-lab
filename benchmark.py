@@ -1,11 +1,19 @@
 """Compare two BM25 field weights on the BEIR SciFact test split."""
 import hashlib
+from urllib.request import urlopen
 from zipfile import ZipFile
 
+URL = "https://public.ukp.informatik.tu-darmstadt.de/thakur/BEIR/datasets/scifact.zip"
 SHA256 = "536e14446a0ba56ed1398ab1055f39fe852686ecad24a6306c80c490fa8e0165"
 
 
 def archive(path):
+    if not path.exists():
+        with urlopen(URL, timeout=60) as response:
+            data = response.read()
+        if hashlib.sha256(data).hexdigest() != SHA256:
+            raise ValueError("Unexpected archive. Verify the source before updating the hash.")
+        path.write_bytes(data)
     if hashlib.sha256(path.read_bytes()).hexdigest() != SHA256:
         raise ValueError("Archive checksum mismatch. Check the dataset path and version.")
     return ZipFile(path)
