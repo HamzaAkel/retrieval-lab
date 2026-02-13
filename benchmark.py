@@ -1,5 +1,6 @@
 """Compare two BM25 field weights on the BEIR SciFact test split."""
 import hashlib
+import json
 from urllib.request import urlopen
 from zipfile import ZipFile
 
@@ -17,3 +18,9 @@ def archive(path):
     if hashlib.sha256(path.read_bytes()).hexdigest() != SHA256:
         raise ValueError("Archive checksum mismatch. Check the dataset path and version.")
     return ZipFile(path)
+
+
+def rows(z, filename):
+    with z.open("scifact/" + filename) as stream:
+        for line in stream:
+            yield json.loads(line)
