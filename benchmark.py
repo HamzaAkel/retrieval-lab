@@ -1,6 +1,7 @@
 """Compare two BM25 field weights on the BEIR SciFact test split."""
 import hashlib
 import json
+import sqlite3
 from urllib.request import urlopen
 from zipfile import ZipFile
 
@@ -24,3 +25,12 @@ def rows(z, filename):
     with z.open("scifact/" + filename) as stream:
         for line in stream:
             yield json.loads(line)
+
+
+def load(db, z):
+    db.executescript("""
+        CREATE TABLE docs(id TEXT PRIMARY KEY, title TEXT NOT NULL, body TEXT NOT NULL);
+    """)
+    with db:
+        db.executemany("INSERT INTO docs VALUES(?,?,?)",
+                       ((d["_id"], d["title"], d["text"]) for d in rows(z, "corpus.jsonl")))
