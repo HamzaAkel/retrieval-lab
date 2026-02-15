@@ -30,7 +30,10 @@ def rows(z, filename):
 def load(db, z):
     db.executescript("""
         CREATE TABLE docs(id TEXT PRIMARY KEY, title TEXT NOT NULL, body TEXT NOT NULL);
+        CREATE TABLE questions(id TEXT PRIMARY KEY, question TEXT NOT NULL);
     """)
     with db:
         db.executemany("INSERT INTO docs VALUES(?,?,?)",
                        ((d["_id"], d["title"], d["text"]) for d in rows(z, "corpus.jsonl")))
+        db.executemany("INSERT INTO questions VALUES(?,?)",
+                       ((q["_id"], q["text"]) for q in rows(z, "queries.jsonl")))
