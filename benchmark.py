@@ -1,5 +1,7 @@
 """Compare two BM25 field weights on the BEIR SciFact test split."""
+import csv
 import hashlib
+import io
 import json
 import sqlite3
 from urllib.request import urlopen
@@ -31,9 +33,15 @@ def load(db, z):
     db.executescript("""
         CREATE TABLE docs(id TEXT PRIMARY KEY, title TEXT NOT NULL, body TEXT NOT NULL);
         CREATE TABLE questions(id TEXT PRIMARY KEY, question TEXT NOT NULL);
+        CREATE TABLE labels(q TEXT REFERENCES questions, d TEXT REFERENCES docs,
+                            PRIMARY KEY(q,d));
     """)
     with db:
         db.executemany("INSERT INTO docs VALUES(?,?,?)",
                        ((d["_id"], d["title"], d["text"]) for d in rows(z, "corpus.jsonl")))
         db.executemany("INSERT INTO questions VALUES(?,?)",
                        ((q["_id"], q["text"]) for q in rows(z, "queries.jsonl")))
+        with z.open("scifact/qrels/test.tsv") as data:
+            labels = csv.DictReader(io.TextIOWrapper(data, encoding="utf-8"), delimiter="\t")
+            db.executemany("INSERT INTO labels VALUES(?,?)",
+                           ((r["query-id"], r["corpus-id"]) for r in labels if int(r["score"]) > 0))
