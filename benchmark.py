@@ -35,6 +35,7 @@ def load(db, z):
         CREATE TABLE questions(id TEXT PRIMARY KEY, question TEXT NOT NULL);
         CREATE TABLE labels(q TEXT REFERENCES questions, d TEXT REFERENCES docs,
                             PRIMARY KEY(q,d));
+        CREATE VIRTUAL TABLE idx USING fts5(id UNINDEXED, title, body, tokenize='porter unicode61');
     """)
     with db:
         db.executemany("INSERT INTO docs VALUES(?,?,?)",
@@ -45,3 +46,4 @@ def load(db, z):
             labels = csv.DictReader(io.TextIOWrapper(data, encoding="utf-8"), delimiter="\t")
             db.executemany("INSERT INTO labels VALUES(?,?)",
                            ((r["query-id"], r["corpus-id"]) for r in labels if int(r["score"]) > 0))
+        db.execute("INSERT INTO idx SELECT * FROM docs")
