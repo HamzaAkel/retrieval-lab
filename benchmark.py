@@ -47,3 +47,8 @@ def load(db, z):
             db.executemany("INSERT INTO labels VALUES(?,?)",
                            ((r["query-id"], r["corpus-id"]) for r in labels if int(r["score"]) > 0))
         db.execute("INSERT INTO idx SELECT * FROM docs")
+        sizes = db.execute("""SELECT (SELECT count(*) FROM docs),
+                               count(DISTINCT q), count(*) FROM labels""").fetchone()
+        if sizes != (5183, 300, 339):
+            raise ValueError(f"Unexpected document, query or judgment count: {sizes}")
+    return sizes
