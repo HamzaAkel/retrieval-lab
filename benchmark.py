@@ -3,12 +3,14 @@ import csv
 import hashlib
 import io
 import json
+import re
 import sqlite3
 from urllib.request import urlopen
 from zipfile import ZipFile
 
 URL = "https://public.ukp.informatik.tu-darmstadt.de/thakur/BEIR/datasets/scifact.zip"
 SHA256 = "536e14446a0ba56ed1398ab1055f39fe852686ecad24a6306c80c490fa8e0165"
+TOP_K = 10
 
 
 def archive(path):
@@ -52,3 +54,14 @@ def load(db, z):
         if sizes != (5183, 300, 339):
             raise ValueError(f"Unexpected document, query or judgment count: {sizes}")
     return sizes
+
+
+def retrieve(db, question, weight):
+    # Quote each token to keep FTS operators in the original text literal.
+    tokens = dict.fromkeys(re.findall(r"[^\W_]+", question.lower()))
+    expression = " OR ".join(f'"{term}"' for term in tokens)
+    found = db.execute("""
+        SELECT id FROM idx WHERE idx MATCH ?
+        ORDER BY bm25(idx, 0, ?, 1), id LIMIT ?
+    """, (expression, weight, TOP_K))
+    return [row[0] for row in found]
