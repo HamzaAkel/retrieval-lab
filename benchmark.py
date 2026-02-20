@@ -60,6 +60,8 @@ def retrieve(db, question, weight):
     # Quote each token to keep FTS operators in the original text literal.
     tokens = dict.fromkeys(re.findall(r"[^\W_]+", question.lower()))
     expression = " OR ".join(f'"{term}"' for term in tokens)
+    if not expression:
+        return []
     found = db.execute("""
         SELECT id FROM idx WHERE idx MATCH ?
         ORDER BY bm25(idx, 0, ?, 1), id LIMIT ?
