@@ -67,3 +67,10 @@ def retrieve(db, question, weight):
         ORDER BY bm25(idx, 0, ?, 1), id LIMIT ?
     """, (expression, weight, TOP_K))
     return [row[0] for row in found]
+
+
+def score(hits, gold):
+    ranked = list(dict.fromkeys(hits))[:TOP_K]
+    ranks = [i for i, d in enumerate(ranked, start=1) if d in gold]
+    return (len(ranks) / len(gold), 1 / ranks[0] if ranks else 0,
+            ranks[0] if ranks else None)
