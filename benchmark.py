@@ -70,6 +70,8 @@ def retrieve(db, question, weight):
 
 
 def score(hits, gold):
+    if not gold:
+        raise ValueError("A query must have a positive judgment")
     ranked = list(dict.fromkeys(hits))[:TOP_K]
     ranks = [i for i, d in enumerate(ranked, start=1) if d in gold]
     return (len(ranks) / len(gold), 1 / ranks[0] if ranks else 0,
