@@ -13,6 +13,9 @@ class MetricTests(unittest.TestCase):
     def test_repeated_id(self):
         self.assertEqual(score(["a", "a"], {"a", "b"}), (0.5, 1, 1))
 
+    def test_cutoff(self):
+        self.assertEqual(score(list("abcdefghijk"), {"k"}), (0, 0, None))
+
 
 if __name__ == "__main__":
     unittest.main()
