@@ -16,6 +16,10 @@ class MetricTests(unittest.TestCase):
     def test_cutoff(self):
         self.assertEqual(score(list("abcdefghijk"), {"k"}), (0, 0, None))
 
+    def test_missing_labels(self):
+        with self.assertRaises(ValueError):
+            score(["a"], set())
+
 
 if __name__ == "__main__":
     unittest.main()
