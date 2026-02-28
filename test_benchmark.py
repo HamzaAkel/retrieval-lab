@@ -21,5 +21,18 @@ class MetricTests(unittest.TestCase):
             score(["a"], set())
 
 
+class RetrievalTests(unittest.TestCase):
+    def setUp(self):
+        self.db = sqlite3.connect(":memory:")
+        self.addCleanup(self.db.close)
+        self.db.executescript("""
+            CREATE VIRTUAL TABLE idx USING fts5(id UNINDEXED, title, body, tokenize='porter unicode61');
+            INSERT INTO idx VALUES ('a','pond','river'),('b','river','pond');
+        """)
+
+    def test_case_and_query_syntax(self):
+        self.assertEqual(retrieve(self.db, 'RIVERS OR "??', 1), ["a", "b"])
+
+
 if __name__ == "__main__":
     unittest.main()
