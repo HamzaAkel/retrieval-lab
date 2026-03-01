@@ -33,6 +33,9 @@ class RetrievalTests(unittest.TestCase):
     def test_case_and_query_syntax(self):
         self.assertEqual(retrieve(self.db, 'RIVERS OR "??', 1), ["a", "b"])
 
+    def test_empty_query(self):
+        self.assertEqual(retrieve(self.db, "...", 1), [])
+
 
 if __name__ == "__main__":
     unittest.main()
