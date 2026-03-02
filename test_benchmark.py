@@ -36,6 +36,9 @@ class RetrievalTests(unittest.TestCase):
     def test_empty_query(self):
         self.assertEqual(retrieve(self.db, "...", 1), [])
 
+    def test_weight_changes_rank(self):
+        self.assertEqual(retrieve(self.db, "river", 3), ["b", "a"])
+
 
 if __name__ == "__main__":
     unittest.main()
