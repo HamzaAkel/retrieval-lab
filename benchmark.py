@@ -10,6 +10,7 @@ from zipfile import ZipFile
 
 URL = "https://public.ukp.informatik.tu-darmstadt.de/thakur/BEIR/datasets/scifact.zip"
 SHA256 = "536e14446a0ba56ed1398ab1055f39fe852686ecad24a6306c80c490fa8e0165"
+WEIGHTS = {"baseline": 1, "boosted": 3}
 TOP_K = 10
 
 
@@ -76,3 +77,25 @@ def score(hits, gold):
     ranks = [i for i, d in enumerate(ranked, start=1) if d in gold]
     return (len(ranks) / len(gold), 1 / ranks[0] if ranks else 0,
             ranks[0] if ranks else None)
+
+
+def evaluate(db):
+    db.execute("""CREATE TABLE scores(
+        q TEXT REFERENCES questions, variant TEXT, recall REAL, rr REAL, first_rank INTEGER,
+        PRIMARY KEY(q,variant))""")
+    cases = db.execute("""SELECT id, question FROM questions WHERE id IN (SELECT q FROM labels)
+                          ORDER BY CAST(id AS INTEGER)""")
+    records = []
+    with db:
+        for q, question in cases:
+            gold = {r[0] for r in db.execute("SELECT d FROM labels WHERE q=?", (q,))}
+            row = {"query_id": q, "relevant_count": len(gold)}
+            for name, weight in WEIGHTS.items():
+                hits = retrieve(db, question, weight)
+                recall, rr, rank = score(hits, gold)
+                db.execute("INSERT INTO scores VALUES(?,?,?,?,?)", (q, name, recall, rr, rank))
+                row.update({name + "_rank": rank, name + "_recall": recall,
+                            name + "_rr": rr, name + "_hits": " ".join(hits)})
+            records.append(row)
+    summary = {name: {"queries": len(records)} for name in WEIGHTS}
+    return summary, records
