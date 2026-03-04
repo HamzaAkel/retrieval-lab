@@ -97,5 +97,9 @@ def evaluate(db):
                 row.update({name + "_rank": rank, name + "_recall": recall,
                             name + "_rr": rr, name + "_hits": " ".join(hits)})
             records.append(row)
-    summary = {name: {"queries": len(records)} for name in WEIGHTS}
+    summary = {}
+    for name, n, recall, mrr, misses in db.execute("""
+        SELECT variant, count(*), avg(recall), avg(rr), sum(first_rank IS NULL)
+        FROM scores GROUP BY variant ORDER BY variant"""):
+        summary[name] = dict(queries=n, recall=recall, mrr=mrr, misses=misses)
     return summary, records
