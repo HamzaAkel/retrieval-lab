@@ -101,5 +101,7 @@ def evaluate(db):
     for name, n, recall, mrr, misses in db.execute("""
         SELECT variant, count(*), avg(recall), avg(rr), sum(first_rank IS NULL)
         FROM scores GROUP BY variant ORDER BY variant"""):
+        if n != len(records):
+            raise ValueError("Incomplete evaluation")
         summary[name] = dict(queries=n, recall=recall, mrr=mrr, misses=misses)
     return summary, records
