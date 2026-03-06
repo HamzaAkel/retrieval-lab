@@ -1,6 +1,6 @@
 import sqlite3
 import unittest
-from benchmark import score, retrieve
+from benchmark import score, retrieve, evaluate
 
 
 class MetricTests(unittest.TestCase):
@@ -28,6 +28,10 @@ class RetrievalTests(unittest.TestCase):
         self.db.executescript("""
             CREATE VIRTUAL TABLE idx USING fts5(id UNINDEXED, title, body, tokenize='porter unicode61');
             INSERT INTO idx VALUES ('a','pond','river'),('b','river','pond');
+            CREATE TABLE questions(id TEXT PRIMARY KEY, question TEXT);
+            INSERT INTO questions VALUES('1','river'), ('2','ocean'), ('3','unjudged');
+            CREATE TABLE labels(q TEXT, d TEXT);
+            INSERT INTO labels VALUES('1','b'), ('2','a');
         """)
 
     def test_case_and_query_syntax(self):
@@ -38,6 +42,13 @@ class RetrievalTests(unittest.TestCase):
 
     def test_weight_changes_rank(self):
         self.assertEqual(retrieve(self.db, "river", 3), ["b", "a"])
+
+    def test_misses_stay_in_denominator(self):
+        stats, rows = evaluate(self.db)
+        self.assertEqual(len(rows), 2)
+        self.assertEqual(stats["baseline"]["mrr"], 0.25)
+        self.assertEqual(stats["boosted"]["mrr"], 0.5)
+        self.assertEqual(stats["boosted"]["misses"], 1)
 
 
 if __name__ == "__main__":
