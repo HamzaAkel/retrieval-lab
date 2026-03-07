@@ -1,8 +1,10 @@
 """Compare two BM25 field weights on the BEIR SciFact test split."""
+import argparse
 import csv
 import hashlib
 import io
 import json
+from pathlib import Path
 import re
 import sqlite3
 from urllib.request import urlopen
@@ -105,3 +107,20 @@ def evaluate(db):
             raise ValueError("Incomplete evaluation")
         summary[name] = dict(queries=n, recall=recall, mrr=mrr, misses=misses)
     return summary, records
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--data", type=Path, default=Path("scifact.zip"),
+                        help="Official archive path. Downloads it if missing.")
+    args = parser.parse_args()
+    with sqlite3.connect(":memory:") as db:
+        db.execute("PRAGMA foreign_keys=ON")
+        with archive(args.data) as z:
+            counts = load(db, z)
+        summary, records = evaluate(db)
+    print(json.dumps(summary, indent=2))
+
+
+if __name__ == "__main__":
+    main()
