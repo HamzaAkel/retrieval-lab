@@ -124,6 +124,10 @@ def main():
     metadata = dict(summary=summary, weights=WEIGHTS, sqlite=sqlite3.sqlite_version,
                     sha256=SHA256, counts=counts)
     (args.out / "metrics.json").write_text(json.dumps(metadata, indent=2), encoding="utf8")
+    with (args.out / "queries.csv").open("w", newline="", encoding="utf8") as file:
+        writer = csv.DictWriter(file, fieldnames=records[0])
+        writer.writeheader()
+        writer.writerows(records)
     print(json.dumps(summary, indent=2))
 
 
