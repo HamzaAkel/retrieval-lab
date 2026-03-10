@@ -1,0 +1,27 @@
+{
+  "summary": {
+    "baseline": {
+      "queries": 300,
+      "recall": 0.8245,
+      "mrr": 0.6513280423280423,
+      "misses": 46
+    },
+    "boosted": {
+      "queries": 300,
+      "recall": 0.8206111111111111,
+      "mrr": 0.6592328042328042,
+      "misses": 48
+    }
+  },
+  "weights": {
+    "baseline": 1,
+    "boosted": 3
+  },
+  "sqlite": "3.45.3",
+  "sha256": "536e14446a0ba56ed1398ab1055f39fe852686ecad24a6306c80c490fa8e0165",
+  "counts": [
+    5183,
+    300,
+    339
+  ]
+}
