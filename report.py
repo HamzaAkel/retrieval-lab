@@ -4,6 +4,9 @@ from html import escape
 
 def render(summary, records):
     a, b = summary["baseline"], summary["boosted"]
+    gains = sum(r["boosted_rr"] > r["baseline_rr"] for r in records)
+    losses = sum(r["boosted_rr"] < r["baseline_rr"] for r in records)
+    ties = len(records) - gains - losses
     metrics = ""
     for k, label, pattern in [("mrr", "MRR @ 10", ".4f"), ("recall", "Recall @ 10", ".2%"),
                               ("misses", "Queries with no hit", "d")]:
@@ -18,4 +21,7 @@ def render(summary, records):
 <p>What happens when a title match carries three times the weight of an abstract match?
 Compare equal weights (left) with a 3× title weight (right) across 300 queries and 5,183 documents.</p>
 <div class="grid">{metrics}</div>
+<h2>First relevant result in the top ten</h2>
+<div class="line"><span class="up">{gains} improved</span><span>{ties} unchanged</span>
+<span class="down">{losses} worsened</span></div>
 </main></html>"""
