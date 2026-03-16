@@ -7,6 +7,15 @@ def render(summary, records):
     gains = sum(r["boosted_rr"] > r["baseline_rr"] for r in records)
     losses = sum(r["boosted_rr"] < r["baseline_rr"] for r in records)
     ties = len(records) - gains - losses
+    ordered = sorted(records, key=lambda r: abs(r["boosted_rr"] - r["baseline_rr"]), reverse=True)
+    table = []
+    for r in ordered:
+        if r["baseline_rr"] == r["boosted_rr"]:
+            continue
+        change = "Earlier" if r["boosted_rr"] > r["baseline_rr"] else "Later"
+        color = "up" if r["boosted_rr"] > r["baseline_rr"] else "down"
+        table.append(f"""<tr><td>#{escape(r['query_id'])}</td><td>{r['baseline_rank'] or '—'}</td>
+            <td>{r['boosted_rank'] or '—'}</td><td class="{color}">{change}</td></tr>""")
     metrics = ""
     for k, label, pattern in [("mrr", "MRR @ 10", ".4f"), ("recall", "Recall @ 10", ".2%"),
                               ("misses", "Queries with no hit", "d")]:
@@ -28,4 +37,9 @@ Compare equal weights (left) with a 3× title weight (right) across 300 queries 
 <span class="down">{losses} worsened</span></div>
 <p>A jump from second to first adds 0.5 to a query’s reciprocal rank. Slipping from ninth to tenth costs only
 0.011. A few large gains can raise the average even when more queries get worse.</p>
+<details><summary>Inspect all {gains + losses} changed first-hit ranks</summary>
+<p>Sorted by the size of the reciprocal rank change. A dash means no labeled hit in the top ten.
+IDs refer to queries in the original dataset.</p>
+<table><thead><tr><th>Query</th><th>Equal</th><th>3× title</th><th>Change</th></tr></thead>
+<tbody>{''.join(table)}</tbody></table></details>
 </main></html>"""
