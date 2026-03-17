@@ -13,6 +13,10 @@ def render(summary, records):
         if r["baseline_rr"] == r["boosted_rr"]:
             continue
         change = "Earlier" if r["boosted_rr"] > r["baseline_rr"] else "Later"
+        if not r["boosted_rank"]:
+            change = "Lost hit"
+        if not r["baseline_rank"]:
+            change = "New hit"
         color = "up" if r["boosted_rr"] > r["baseline_rr"] else "down"
         table.append(f"""<tr><td>#{escape(r['query_id'])}</td><td>{r['baseline_rank'] or '—'}</td>
             <td>{r['boosted_rank'] or '—'}</td><td class="{color}">{change}</td></tr>""")
