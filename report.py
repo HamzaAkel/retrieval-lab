@@ -46,4 +46,8 @@ Compare equal weights (left) with a 3× title weight (right) across 300 queries 
 IDs refer to queries in the original dataset.</p>
 <table><thead><tr><th>Query</th><th>Equal</th><th>3× title</th><th>Change</th></tr></thead>
 <tbody>{''.join(table)}</tbody></table></details>
+<h2>How to read the numbers</h2>
+<p>MRR averages the reciprocal rank of the first relevant document, with zero for misses. Recall
+averages the fraction of labeled documents recovered per query. A tie in first rank can hide a change
+in recall. Both runs use SQLite FTS5 with Porter stemming and BM25.</p>
 </main></html>"""
