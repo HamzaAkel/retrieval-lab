@@ -50,4 +50,8 @@ IDs refer to queries in the original dataset.</p>
 <p>MRR averages the reciprocal rank of the first relevant document, with zero for misses. Recall
 averages the fraction of labeled documents recovered per query. A tie in first rank can hide a change
 in recall. Both runs use SQLite FTS5 with Porter stemming and BM25.</p>
+<p>This comparison measures retrieval on one test set. It cannot establish answer accuracy or
+predict the result on a different collection.</p>
+<footer><span>5,183 documents / 339 positive judgments</span>
+<a href="https://github.com/beir-cellar/beir/wiki/Datasets-available">Dataset source ↗</a></footer>
 </main></html>"""
