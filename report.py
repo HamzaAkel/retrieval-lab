@@ -29,6 +29,14 @@ def render(summary, records):
              else "How title weight changes search")
     return f"""<!doctype html><html lang="en"><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1"><title>Retrieval Lab · SciFact</title>
+<style>
+*{{box-sizing:border-box}}body{{background:#f6f5f0;color:#142a36;margin:0;font:16px/1.55 system-ui}}
+main{{margin:auto;max-width:1000px;padding:4vw 5vw}}header,footer,.line{{display:flex;justify-content:space-between;
+flex-wrap:wrap;gap:8px}}header,footer{{font:600 12px/1.6 monospace;letter-spacing:1px;text-transform:uppercase;
+border-top:2px solid;padding:14px 0}}h1{{font:normal clamp(40px,6vw,72px)/1.07 Georgia;letter-spacing:-.04em;
+margin:40px 0 16px}}p{{max-width:70ch}}.grid{{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));
+gap:1px;background:#d3dcd9;margin:32px 0}}section{{background:#fff;padding:22px}}strong{{font-size:clamp(18px,2.1vw,25px);
+font-variant-numeric:tabular-nums}}h2,summary{{font-size:16px;margin:0 0 8px}}section span{{color:#647583}}
 </style><main><header><span>Retrieval Lab / 01</span><span>BEIR · SciFact / Test split</span></header>
 <h1>{title}</h1>
 <p>What happens when a title match carries three times the weight of an abstract match?
