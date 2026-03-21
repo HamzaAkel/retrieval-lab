@@ -37,6 +37,11 @@ border-top:2px solid;padding:14px 0}}h1{{font:normal clamp(40px,6vw,72px)/1.07 G
 margin:40px 0 16px}}p{{max-width:70ch}}.grid{{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));
 gap:1px;background:#d3dcd9;margin:32px 0}}section{{background:#fff;padding:22px}}strong{{font-size:clamp(18px,2.1vw,25px);
 font-variant-numeric:tabular-nums}}h2,summary{{font-size:16px;margin:0 0 8px}}section span{{color:#647583}}
+.bar{{display:flex;height:18px;border-radius:4px;overflow:hidden;margin:12px 0}}.up{{color:#006958}}.down{{color:#ab422a}}
+.line{{font-size:14px;font-weight:650}}details{{margin:32px 0;border-block:1px solid #bec7c9;padding:16px 0}}
+summary{{cursor:pointer;font-weight:650}}table{{border-collapse:collapse;width:100%;font-size:14px}}
+td,th{{text-align:left;padding:9px 3px;border-bottom:1px solid #ddd;font-variant-numeric:tabular-nums}}
+footer{{margin-top:42px;font-size:11px}}a{{color:inherit}}@media print{{details{{display:none}}}}
 </style><main><header><span>Retrieval Lab / 01</span><span>BEIR · SciFact / Test split</span></header>
 <h1>{title}</h1>
 <p>What happens when a title match carries three times the weight of an abstract match?
