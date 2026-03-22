@@ -10,6 +10,8 @@ import sqlite3
 from urllib.request import urlopen
 from zipfile import ZipFile
 
+from report import render
+
 URL = "https://public.ukp.informatik.tu-darmstadt.de/thakur/BEIR/datasets/scifact.zip"
 SHA256 = "536e14446a0ba56ed1398ab1055f39fe852686ecad24a6306c80c490fa8e0165"
 WEIGHTS = {"baseline": 1, "boosted": 3}
@@ -128,6 +130,7 @@ def main():
         writer = csv.DictWriter(file, fieldnames=records[0])
         writer.writeheader()
         writer.writerows(records)
+    (args.out / "report.html").write_text(render(summary, records), encoding="utf8")
     print(json.dumps(summary, indent=2))
 
 
