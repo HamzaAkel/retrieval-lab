@@ -1,5 +1,16 @@
 # Retrieval Lab
 
+## Reproduce
+
+Use Python 3.11+ with SQLite FTS5. There are no pip dependencies, model keys or cloud services. From the project root run
+
+```sh
+python -m unittest -v
+python benchmark.py
+```
+
+The first run downloads the official [BEIR SciFact archive](https://github.com/beir-cellar/beir/wiki/Datasets-available) and verifies its SHA-256. For an offline rerun, use `python benchmark.py --data path/to/scifact.zip --out rerun`. Open the resulting `report.html` in a browser. The archive is excluded from Git. Only document IDs, query IDs and calculated metrics appear in the outputs.
+
 ## Pipeline
 
 1. Load JSONL documents, queries and TSV judgments into an in-memory SQLite database. Primary keys catch duplicates, foreign keys reject orphan labels, and counts guard against an unexpected split.
