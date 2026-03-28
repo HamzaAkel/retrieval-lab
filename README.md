@@ -1,5 +1,9 @@
 # Retrieval Lab
 
+**Does giving paper titles more weight help a search engine?** On the BEIR SciFact test split, increasing the title weight from 1 to 3 improved mean reciprocal rank but left two more queries without a labeled hit in the first ten results.
+
+[Download the HTML report and open it locally](results/report.html) · [Inspect all 300 rankings](results/queries.csv) · [Run metadata](results/metrics.json)
+
 ## Reproduce
 
 Use Python 3.11+ with SQLite FTS5. There are no pip dependencies, model keys or cloud services. From the project root run
