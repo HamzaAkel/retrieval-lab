@@ -4,6 +4,12 @@
 
 [Download the HTML report and open it locally](results/report.html) · [Inspect all 300 rankings](results/queries.csv) · [Run metadata](results/metrics.json)
 
+## Findings
+
+| BM25 title weight | MRR@10 ↑ | Mean recall@10 ↑ | Queries with zero hits ↓ |
+|---|---:|---:|---:|
+| 1 | 0.6513 | 82.45% | 46 |
+| 3 | 0.6592 | 82.06% | 48 |
 ## Reproduce
 
 Use Python 3.11+ with SQLite FTS5. There are no pip dependencies, model keys or cloud services. From the project root run
