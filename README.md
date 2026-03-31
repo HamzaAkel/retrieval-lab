@@ -12,6 +12,9 @@
 | 3 | 0.6592 | 82.06% | 48 |
 
 The first hit moved earlier for 17 queries, later or out of range for 22, and stayed put for 261. Four queries lost every hit and two gained their first. Query 261 rose from third to first, while 768 fell from eighth to outside the top ten. The gain in reciprocal rank on 261 alone is over five times the loss on 768.
+
+For an evidence search tool where missed evidence is expensive, keep equal weights as the baseline. For a tool focused on the first result, check the improvement on independent data before changing defaults. These are descriptive results on one test split. No significance test was performed.
+
 ## Reproduce
 
 Use Python 3.11+ with SQLite FTS5. There are no pip dependencies, model keys or cloud services. From the project root run
