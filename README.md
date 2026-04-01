@@ -34,6 +34,11 @@ The first run downloads the official [BEIR SciFact archive](https://github.com/b
 4. Calculate recall as the fraction of each query’s positive judgments retrieved. Calculate reciprocal rank as 1 divided by the rank of the first hit. A miss scores zero on both metrics. SQL averages the per-query scores, giving each query equal weight.
 
 The project evaluates the retrieval step that could feed a RAG pipeline. It does not generate answers or assess the truth of scientific claims. Relevance follows the dataset judgments, which may omit useful documents. English stemming and technical vocabulary limit generalization. In-memory indexing suits this dataset but may exhaust memory at much larger sizes.
+
+## Next experiment
+
+Freeze this test report. Use the training judgments to compare weights of 1, 2 and 3. Choose a primary metric before running. For a future independent evaluation, use a separate collection or a fresh held-out split. Compare any embedding model against this baseline using the same queries and cutoff, and record latency and memory.
+
 ## Sources and provenance
 
 - Wadden et al., [Fact or Fiction? Verifying Scientific Claims](https://aclanthology.org/2020.emnlp-main.609/), 2020.
